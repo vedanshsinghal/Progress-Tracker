@@ -13,6 +13,7 @@ import {
   Clock,
   Loader2,
 } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 import { deleteEntry, fetchEntries, saveEntry } from "./api/entries";
 import { CalendarGrid } from "./components/CalendarGrid";
 import { DayPopup } from "./components/DayPopup";
@@ -344,6 +345,7 @@ export function App() {
           </div>
         </main>
       </Show>
+      <Analytics />
     </>
   );
 }
