@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DayStatus {
+  GREEN
+  RED
+}
+
+model Entry {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  date      String
+  status    DayStatus
+  note      String    @default("")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  @@unique([userId, date])
+  @@index([userId, date])
+  @@map("entries")
+}
